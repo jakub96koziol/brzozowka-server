@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wykresy na zewnątrz</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="../css/charts.css">
+    <script src="../javascript/astronomy.browser.js"></script>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="clock_container">
+            <p></p>
+        </div>
+
+        <div id="calendar_container">
+            <p></p>
+        </div>
+
+        <div id="area_container">
+            <p></p>
+        </div>
+
+        <div class="mobile">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <nav class="menu" id="menu">
+            <!-- MENU 1 -->
+            <div class="dropdown">
+                <button class="dropdown-button">Dashboards</button>
+                <div class="dropdown-content">
+                    <a href="/main/dashboard_outside">Na zewnątrz</a>
+                    <a href="/main/dashboard_inside">W domu</a>
+                    <a href="/main/dashboard_sun">Słońce</a>
+                    <a href="#">Księżyc</a>
+                </div>
+            </div>
+
+            <!-- MENU 2 -->
+            <div class="dropdown">
+                <button class="dropdown-button">Wykresy</button>
+                <div class="dropdown-content">
+                    <a href="/main/charts_outside">Na zewnątrz</a>
+                    <a href="/main/charts_inside">W domu</a>
+                    <a href="#">Słońce</a>
+                    <a href="#">Księżyc</a>
+                </div>
+            </div>
+
+            <!-- MENU 3 -->
+            <div class="dropdown">
+                <a href="/main" class="dropdown-button">Strona główna</a>
+            </div>
+
+            <!-- MENU 4 -->
+            <div class="dropdown">
+                <a href="#" class="dropdown-button">Logowanie</a>
+            </div>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <div id="container">
+
+        </div>
+
+    </main>
+
+
+    <script src="../javascript/clock.js"></script>
+    <script type="module" src="../javascript/charts_outside.js"></script>
+</body>
+
+
+
+</html>

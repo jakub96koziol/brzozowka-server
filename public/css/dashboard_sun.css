@@ -1,0 +1,516 @@
+html {
+  font-size: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  background-color: #7191E6;
+
+}
+
+header {
+  position: sticky;
+  top: 0;
+  height: 7vh;
+  display: flex;
+  background-color: #3D52A1;
+  color: white;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  margin-bottom: 7px;
+
+
+}
+
+
+.clock_container {
+
+  font-size: 1.8rem;
+  line-height: 7vh;
+  padding: 0 5px;
+  min-width: 108px;
+}
+
+#calendar_container {
+
+  font-size: 1.8rem;
+  margin-right: 10vw;
+  line-height: 7vh;
+
+}
+
+#area_container {
+
+  width: 30vw;
+  line-height: 7vh;
+
+}
+
+.menu {
+  display: flex;
+  gap: 50px;
+
+}
+
+
+.dropdown {
+  position: relative;
+
+}
+
+.dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  /* przezroczysty bufor */
+}
+
+.dropdown-button {
+  background-color: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+  text-transform: uppercase;
+  line-height: 7vh;
+  border: none;
+  border-bottom: 2px solid transparent;
+  min-width: 133px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+a.dropdown-button {
+  display: inline-block;
+  background-color: transparent;
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 7vh;
+  border: none;
+  border-bottom: 2px solid transparent;
+  min-width: 133px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+}
+
+
+.dropdown-content {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 5px);
+  z-index: 10;
+  text-transform: uppercase;
+  background-color: #EEE8F6;
+  padding: 0;
+  visibility: hidden;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  width: 100%;
+
+}
+
+.dropdown-content a {
+  display: block;
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #3D52A1;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  padding-left: 10px;
+  border-bottom: 2px solid transparent;
+  line-height: 3vh;
+}
+
+.dropdown-button:hover {
+
+  border-bottom: 2px solid #EEE8F6;
+
+}
+
+a.dropdown-button:hover {
+  border-bottom: 2px solid #EEE8F6;
+}
+
+.dropdown:hover .dropdown-content {
+
+  visibility: visible;
+
+}
+
+.dropdown-content a:hover {
+  border-bottom: 2px solid #3D52A1;
+
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 18px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+@media (max-width: 820px) {
+  .menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 8vh;
+    right: 5px;
+    background-color: #7191E6;
+    color: #252378;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    width: 98%;
+    z-index: 99;
+
+  }
+
+  .dropdown::after {
+    display: none;
+  }
+
+  .menu.show {
+    display: flex;
+    gap: 5px
+  }
+
+  .dropdown-button {
+    width: 100%;
+    border: none;
+    background-color: #3D52A1;
+    text-align: left;
+    padding-left: 10px;
+
+  }
+
+  a.dropdown-button {
+    width: 100%;
+    border: none;
+    background-color: #3D52A1;
+    text-align: left;
+    padding-left: 10px;
+  }
+
+  .dropdown-content {
+    position: static;
+    box-shadow: none;
+    border-radius: 0;
+    display: none;
+
+  }
+
+  .dropdown-button:hover {
+    border-bottom: none
+  }
+
+  a.dropdown-button:hover {
+    border-bottom: none;
+  }
+
+  .dropdown-content a:hover {
+    border-bottom: none
+  }
+
+
+  .dropdown.show-submenu .dropdown-content {
+    display: block;
+    position: static;
+    visibility: visible;
+    padding: 0;
+  }
+
+  .dropdown.show-submenu .dropdown-content a {
+
+    padding: 5px 0 0px 25px;
+    border: 0;
+    margin: 5px 0 0 0;
+
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+/* Karuzela slajdów w main */
+
+
+main {
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  /* pion */
+  /* align-items: center; */
+  /* poziom */
+  /* height: calc(100vh - 7vh); */
+  width: 100%;
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto
+}
+
+#sun-canvas {
+  width: 98%;
+}
+
+
+#SunPosition h3,
+#SunNoon h3,
+#SunSet h3,
+#SunRise h3,
+#SunRiseSet h3,
+#Coordinates h3,
+#TimeDate h3 {
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+}
+
+#SunPosition p,
+#SunNoon p,
+#SunSet p,
+#SunRise p {
+  margin-left: 51%;
+}
+
+
+#SunRiseSet p {
+  margin-left: 20%;
+}
+
+
+#SunRiseSet,
+#DayNight,
+#Seasons,
+#SunRise,
+#SunSet,
+#SunNoon,
+#SunPosition {
+  width: 98%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  display: grid;
+
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr;
+
+  font-size: 1.2rem;
+  color: white;
+  backdrop-filter: blur(6px);
+  padding: 5px 12px;
+}
+
+
+
+#Coordinates,
+#TimeDate {
+  width: 98%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: white;
+  backdrop-filter: blur(6px);
+  font-size: 1.2rem;
+
+  display: grid;
+
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.coord-row,
+.DateTime-row,
+.zone,
+.elevation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 25%;
+}
+
+.coord-row label,
+.DateTime-row label,
+.zone label,
+.elevation label {
+  min-width: 60px;
+}
+
+.coord-input,
+.DateTime-input,
+.ZoneArea,
+.ElevationArea {
+  position: relative;
+  display: inline-block;
+}
+
+.coord-input input,
+.DateTime-input input,
+.ElevationArea input {
+  width: 60px;
+  height: 30px;
+  text-align: center;
+  padding-right: 18px;
+  border-radius: 6px;
+  border: none;
+}
+
+
+.ElevationArea input {
+  width: 80px;
+  height: 30px;
+  text-align: center;
+  padding-right: 18px;
+  border-radius: 6px;
+  border: none;
+}
+
+.ZoneValue,
+.ElevationValue {
+
+  font-size: 1.2rem;
+  color: black;
+  background-color: white;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.coord-input span {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-80%);
+  font-size: 18px;
+  color: black
+}
+
+#Seasons {
+
+  margin-bottom: 10px;
+}
+
+
+#myTable {
+
+  border-collapse: collapse;
+  border-color: white;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.no-border {
+
+  border: none
+}
+
+#mapGoogle {
+
+  border: none;
+  max-width: 185px;
+  background-color: white;
+  border-radius: 6px;
+  padding: 3px 0;
+}
+
+#earth-globe {
+  width: 98%;
+  height: 500px;
+  background: #86A1EA;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+
+
+/* Główne okienko MapLibre */
+#earth-globe .maplibregl-popup-content {
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #222222;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+}
+
+/* Tytuł */
+.earth-popup-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  padding-right: 15px;
+}
+
+/* Wiersze współrzędnych */
+.earth-popup-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.earth-popup-row span {
+  color: #666666;
+}
+
+.earth-popup-row strong {
+  color: #222222;
+  white-space: nowrap;
+}
+
+/* Przycisk zamykania */
+#earth-globe .maplibregl-popup-close-button {
+  font-size: 18px;
+  padding: 3px 7px;
+}
+
+#subsolarpoint {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  z-index: 1000;
+
+  background:white;
+  color: black;
+  padding: 1px 1px;
+  border-radius: 8px;
+  font-size: 14px
+}

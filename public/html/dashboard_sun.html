@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Słońce</title>
+  <link href="https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard_sun.css">
+  <script src="../javascript/astronomy.browser.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="clock_container">
+      <p></p>
+    </div>
+
+    <div id="calendar_container">
+      <p></p>
+    </div>
+
+    <div id="area_container">
+      <p></p>
+    </div>
+
+    <div class="mobile">
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <nav class="menu" id="menu">
+      <!-- MENU 1 -->
+      <div class="dropdown">
+        <button class="dropdown-button">Dashboards</button>
+        <div class="dropdown-content">
+          <a href="/main/dashboard_outside">Na zewnątrz</a>
+          <a href="/main/dashboard_inside">W domu</a>
+          <a href="/main/dashboard_sun">Słońce</a>
+          <a href="#">Księżyc</a>
+        </div>
+      </div>
+
+      <!-- MENU 2 -->
+      <div class="dropdown">
+        <button class="dropdown-button">Wykresy</button>
+        <div class="dropdown-content">
+          <a href="/main/charts_outside">Na zewnątrz</a>
+          <a href="/main/charts_inside">W domu</a>
+          <a href="#">Słońce</a>
+          <a href="#">Księżyc</a>
+        </div>
+      </div>
+
+      <!-- MENU 3 -->
+      <div class="dropdown">
+        <a href="/main" class="dropdown-button">Strona główna</a>
+      </div>
+
+      <!-- MENU 4 -->
+      <div class="dropdown">
+        <a href="#" class="dropdown-button">Logowanie</a>
+      </div>
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <div id="sun-canvas"></div>
+
+    <div id="earth-globe">
+
+      <div id="subsolarpoint">
+        <p>Punkt podsłoneczny</p>
+        <div id="subsolar_latitude"></div>
+        <div id="subsolar_longitude"></div>
+
+      </div>
+
+    </div>
+
+    <div id="Coordinates">
+      <h3 id="getLocation">Współrzędne geograficzne:</h3>
+      <button id="mapGoogle" onclick="openMap()">Wybierz punkt na mapie</button>
+
+      <div class="coord-row">
+        <label>Szerokość:</label>
+
+        <div class="coord-input">
+          <input id="lat_deg" type="number" value="50" min="-90" max="90">
+          <span>°</span>
+        </div>
+
+        <div class="coord-input">
+          <input id="lat_min" type="number" value="0" min="0" max="59">
+          <span>'</span>
+        </div>
+
+        <div class="coord-input">
+          <input id="lat_sec" type="number" value="44" min="0" max="59">
+          <span>"</span>
+        </div>
+      </div>
+
+      <div class="coord-row">
+        <label>Długość:</label>
+
+        <div class="coord-input">
+          <input id="lon_deg" type="number" value="20" min="-180" max="180">
+          <span>°</span>
+        </div>
+
+        <div class="coord-input">
+          <input id="lon_min" type="number" value="59" min="0" max="59">
+          <span>'</span>
+        </div>
+
+        <div class="coord-input">
+          <input id="lon_sec" type="number" value="18" min="0" max="59">
+          <span>"</span>
+        </div>
+      </div>
+
+      <div class="elevation">
+        <label>Wysokość:</label>
+        <div class="ElevationArea">
+          <input id="ElevationValue" type="number" value="226" min="0" max="8848">
+        </div>
+      </div>
+
+      <div class="zone">
+        <label>Strefa:</label>
+        <div class="ZoneArea">
+          <div class="ZoneValue"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="TimeDate">
+      <h3>Data i Czas lokalny:
+      </h3>
+
+      <label class="TimeCheckBox-label">
+        <input type="checkbox" id="TimeCheckBox" checked>
+        <span>Użyj bieżącego czasu</span>
+      </label>
+
+      <div class="DateTime-row">
+        <label>Data:</label>
+
+        <div class="DateTime-input">
+          <input id="day" type="number" min="1" max="31">
+        </div>
+
+        <div class="DateTime-input">
+          <input id="month" type="number" min="1" max="12">
+        </div>
+
+        <div class="DateTime-input">
+          <input id="year" type="number" min="1">
+        </div>
+
+      </div>
+
+      <div class="DateTime-row">
+        <label>Godzina:</label>
+
+        <div class="DateTime-input">
+          <input id="hour" type="number" min="0" max="23">
+        </div>
+
+        <div class="DateTime-input">
+          <input id="minute" type="number" min="0" max="59">
+        </div>
+
+        <div class="DateTime-input">
+          <input id="second" type="number" min="0" max="59">
+        </div>
+      </div>
+
+    </div>
+
+    <div id="SunPosition">
+      <h3>Aktualne położenie Słońca</h3>
+      <p id="sunALT"></p>
+      <p id="sunAZ"></p>
+      <p style="text-decoration: underline;" id="sunPhase"></p>
+    </div>
+
+    <div id="SunRise">
+      <h3>Najbliższy wschód Słońca</h3>
+      <p id="sunRise">Czas Wschodu: </p>
+      <p id="TimeToSunRise">Wschód za:</p>
+      <p id="sunAZRise">Azymut:</p>
+    </div>
+
+    <div id="SunNoon">
+      <h3>Najbliższe górowanie Słońca</h3>
+      <p id="sunLocalNoon"> </p>
+      <p id="TimeToSunLocalNoon"></p>
+      <p id="sunALTNoon"></p>
+      <p id="sunAZNoon"></p>
+    </div>
+
+    <div id="SunSet">
+      <h3>Najbliższy zachód Słońca</h3>
+      <p id="sunSet">Czas Zachodu: </p>
+      <p id="TimeToSunSet">Zachód za:</p>
+      <p id="sunAZSet">Szerokość:</p>
+    </div>
+
+    <div id="SunRiseSet">
+      <h3>Wschody/Zachody</h3>
+      <table id="myTable" border="1" style="text-align: center;">
+
+        <tr>
+          <th class="no-border"></th>
+          <th colspan="2">Wschód</th>
+          <th colspan="2">Zachód</th>
+        </tr>
+
+        <tr>
+          <th class="no-border"></th>
+          <th>Czas</th>
+          <th>Azymut</th>
+          <th>Czas</th>
+          <th>Azymut</th>
+        </tr>
+
+        <tr>
+          <td>Wczoraj</td>
+          <td id="SunRiseTimeYesterday"></td>
+          <td id="SunRiseAZYesterday"></td>
+          <td id="SunSetTimeYesterday"></td>
+          <td id="SunSetAZYesterday"></td>
+        </tr>
+
+        <tr>
+          <td>Dziś</td>
+          <td id="SunRiseTimeToday"></td>
+          <td id="SunRiseAZToday"></td>
+          <td id="SunSetTimeToday"></td>
+          <td id="SunSetAZToday"></td>
+        </tr>
+
+        <tr>
+          <td>Jutro</td>
+          <td id="SunRiseTimeTomorrow"></td>
+          <td id="SunRiseAZTomorrow"></td>
+          <td id="SunSetTimeTomorrow"></td>
+          <td id="SunSetAZTomorrow"></td>
+        </tr>
+
+      </table>
+    </div>
+
+    <div id="DayNight">
+      <h3>Długości dnia/nocy</h3>
+      <table id="myTable" border="1" style="text-align: center;">
+
+        <tr>
+          <th class="no-border"></th>
+          <th colspan="2">Dzień</th>
+          <th colspan="2">Noc</th>
+        </tr>
+
+        <tr>
+          <th class="no-border"></th>
+          <th>Czas</th>
+          <th>Różnica</th>
+          <th>Czas</th>
+        </tr>
+
+        <tr>
+          <td>Wczoraj</td>
+          <td id="YesterdayDay"></td>
+          <td id="YesterdayIncrease"> </td>
+          <td id="YesterdayNight"></td>
+        </tr>
+
+        <tr>
+          <td>Dziś</td>
+          <td id="TodayDay"></td>
+          <td id="TodayIncrease"></td>
+          <td id="TodayNight"></td>
+        </tr>
+
+        <tr>
+          <td>Jutro</td>
+          <td id="TomorrowDay"></td>
+          <td id="TomorrowIncrease"></td>
+          <td id="TomorrowNight"></td>
+        </tr>
+
+        <tr>
+          <td id="TodayShorterThanLongest" colspan="5">Dzisiejszy dzień jest którszy od najdłuższego o 5h 27m 17s</td>
+        </tr>
+
+        <tr>
+          <td id="TodayLongerThanShortest" colspan="5">Dzisiejszy dzień jest dłuższy od najkrótszego o 1h 12m 27s</td>
+        </tr>
+
+      </table>
+    </div>
+
+    <div id="Seasons">
+      <h3>Najbliższe pory roku</h3>
+      <table id="myTable" border="1" style="text-align: center;">
+
+        <tr>
+          <th>Pora roku</th>
+          <th>Dzień tygodnia</th>
+          <th>Data rozpoczęcia</th>
+          <th>Czas</th>
+          <th style="white-space: nowrap;">
+            <span style="color:red;">Pozostało do</span> /
+            <span style="color:Green;">Trwa od</span>
+          </th>
+        </tr>
+
+        <tr>
+          <td>Wiosna</td>
+          <td id="SpringDay"></td>
+          <td id="SpringDate"></td>
+          <td id="SpringTime"></td>
+          <td id="SpringRest"></td>
+        </tr>
+
+        <tr>
+          <td>Lato</td>
+          <td id="SummerDay"></td>
+          <td id="SummerDate"></td>
+          <td id="SummerTime"></td>
+          <td id="SummerRest"></td>
+        </tr>
+
+        <tr>
+          <td>Jesień</td>
+          <td id="AutumnDay"></td>
+          <td id="AutumnDate"></td>
+          <td id="AutumnTime"></td>
+          <td id="AutumnRest"></td>
+        </tr>
+
+        <tr>
+          <td>Zima</td>
+          <td id="WinterDay"></td>
+          <td id="WinterDate"></td>
+          <td id="WinterTime"></td>
+          <td id="WinterRest"></td>
+        </tr>
+
+      </table>
+    </div>
+
+    <!-- <div id="map" style="height: 400px; margin-top:20px;"></div> -->
+
+  </main>
+
+
+  <script src="../javascript/clock.js"></script>
+  <script type="module" src="../javascript/dashboard_sun.js"></script>
+  <script type="module" src="../javascript/earth-globe.js"></script>
+
+
+</body>
+
+</html>
